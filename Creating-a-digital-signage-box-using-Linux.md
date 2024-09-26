@@ -19,10 +19,10 @@ For this guide we recommend Debian linux, and this guide was written using Debia
 * Cron
 * SSH
 
-#Operating System Install and Setup
+# Operating System Install and Setup
 The goal of the setup detailed in this section is to create a platform that will be compatible and supported far into the future, It utilizes the Wayland compositor instead of X11 for this, as well as using Debian, a very well supported stable operating system.
 
-##Operating System Install Settings
+## Operating System Install Settings
 For Debian 12's installer, we do not create a root user and instead create a normal sudo user.
 When it asks for network, you can use wifi but I prefer to set it up using Ethernet during setup if possible so when we configure the wifi we don't lose connection over SSH.
 Make sure to pick the correct timezone during setup, as this is important when scheduling shutdown and boot times using RTCWake later.
@@ -37,7 +37,7 @@ sudo apt install cage chromium network-manager xwayland -y
 systemctl reboot
 ```
 
-##Network Environment Setup
+## Network Environment Setup
 
 After the reboot, we need to set up network manager and wifi. We need to edit two files, first let's remove the ethernet interface from the control of ifdown so network manager can use it if needed:
 
@@ -67,7 +67,7 @@ Once we’ve removed unused or unwanted networks, let's add the new network. In 
 
 For some reason with a hidden SSID in NetworkManager you may need to run this command multiple times before it detects the hidden network. If it still fails to connect or find it, check that the MAC address is on the network allow list.
 
-##Desktop Environment Setup
+## Desktop Environment Setup
 It is assumed your digital signage system will boot directly to the signage, so to do this we need to create a user that will autologin at boot and launch into the Cage window manager. First lets create the user, this borrows from instructions found on the [Cage Github wiki](https://github.com/cage-kiosk/cage/wiki/Starting-Cage-on-boot-with-systemd), please see that page for further information and troubleshooting.
 
 Create the user: `sudo useradd cage -m`
@@ -174,7 +174,7 @@ sudo systemctl enable cage@tty7.service
 sudo systemctl set-default graphical.target
 ```
 
-##Configure Sleep/Shutdown Schedule
+## Configure Sleep/Shutdown Schedule
 Currently we use rtcwake, a system utility that comes on the system to use the realtime clock to put the computer in deep sleep and then wake the computer after a set amount of time and cron, a built-in scheduling system to run commands at scheduled times.
 
 Open the cron file:`sudo nano /etc/crontab`
@@ -186,10 +186,10 @@ Append the following to the bottom of the file, the first line kills the browser
 ```
 Save & exit (Ctrl+O to save, Ctrl+X to exit), Reboot the machine to put the cron job into effect and start the digital signage
 
-#Optional Steps
+# Optional Steps
 Here are some optional steps you can take depending on your hardware
 
-##Turn off TV with Raspberry Pi
+## Turn off TV with Raspberry Pi
 Raspberry Pi includes a CEC control module, as a result they can control CEC compatible devices in fun and interesting ways, such as turning the TV it's connected to off automatically when it shuts down. You can also configure the TV to turn on all CEC connected devices when it turns on to boot the Pi using the TV the next day! To do this just add something similar to the following to the cron:
 
 ```
