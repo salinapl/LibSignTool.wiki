@@ -8,6 +8,7 @@ For this guide we recommend Debian linux, and this guide was written using Debia
 * Wayland
 * [Cage Window Manager](https://github.com/cage-kiosk/cage)
 * XWayland
+* gtk-3-examples # Just used for the example systemd script, otherwise unused.
 * Chromium Browser
 * RTCWake
 * pkill
