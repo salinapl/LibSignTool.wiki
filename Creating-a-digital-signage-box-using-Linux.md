@@ -136,12 +136,12 @@ After=getty@%i.service
 [Service]
 Type=simple
 EnvironmentFile=/etc/sysconfig/kioskurl
-# Starts the browser with all settings needed
 ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --disable-infobars --guest --kiosk $KIOSK_URL
-# Restarts every 10 minutes to simulate cache refresh
+ExecStartPost=+sh -c "tty_name='%i'; exec chvt $${tty_name#tty}"
+#lets you exit, but restarts on any failure
 Restart=on-failure
+SuccessExitStatus=
 RuntimeMaxSec=600
-
 User=cage
 # Log this user with utmp, letting it show up with commands 'w' and
 # 'who'. This is needed since we replace (a)getty.
