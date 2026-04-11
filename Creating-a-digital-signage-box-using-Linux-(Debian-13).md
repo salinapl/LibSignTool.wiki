@@ -161,7 +161,7 @@ PAMName=cage
 
 [Install]
 WantedBy=graphical.target
-#Alias=display-manager.service
+Alias=display-manager.service
 DefaultInstance=tty7
 ```
 Save and exit the file (ctrl+o, ctrl+x)
