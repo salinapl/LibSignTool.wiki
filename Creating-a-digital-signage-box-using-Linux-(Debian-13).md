@@ -4,7 +4,7 @@ This document details the steps necessary to set up and configure a digital sign
 # Hardware and Operating system prep
 Hardware chosen should be capable of video output at HD resolutions, simple graphical effects such as transitions, and have an internet connection via WiFi or Ethernet. Some devices may have access to exclusive features such as Raspberry Pi having access to CEC utilities to turn televisions on and off using HDMI commands.
 
-For this guide we recommend Debian linux, and this guide was written using Debian 12 as an example, however another operating system may be used as long as these utilities or equivalents are available:
+For this guide we recommend Debian linux, and this guide was written using Debian 13 as an example, however another operating system may be used as long as these utilities or equivalents are available:
 * Wayland
 * [Cage Window Manager](https://github.com/cage-kiosk/cage)
 * XWayland
@@ -23,7 +23,7 @@ For this guide we recommend Debian linux, and this guide was written using Debia
 The goal of the setup detailed in this section is to create a platform that will be compatible and supported far into the future, It utilizes the Wayland compositor instead of X11 for this, as well as using Debian, a very well supported stable operating system.
 
 ## Operating System Install Settings
-For Debian 12's installer, we do not create a root user and instead create a normal sudo user.
+For Debian 13's installer, we do not create a root user and instead create a normal sudo user.
 When it asks for network, you can use wifi but I prefer to set it up using Ethernet during setup if possible so when we configure the wifi we don't lose connection over SSH.
 Make sure to pick the correct timezone during setup, as this is important when scheduling shutdown and boot times using RTCWake later.
 Near the end of the install it will ask what desktop utilities to install, select only the following for the most minimal install:
