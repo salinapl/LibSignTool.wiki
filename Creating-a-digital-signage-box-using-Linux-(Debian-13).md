@@ -34,7 +34,7 @@ Near the end of the install it will ask what desktop utilities to install, selec
 After install is finished and the system reboots, run the following commands:
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install cage chromium network-manager xwayland -y
+sudo apt install cage chromium network-manager xwayland gtk-3-examples -y
 systemctl reboot
 ```
 
