@@ -138,9 +138,10 @@ Type=simple
 EnvironmentFile=/etc/sysconfig/kioskurl
 ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --disable-infobars --guest --kiosk $KIOSK_URL
 ExecStartPost=+sh -c "tty_name='%i'; exec chvt $${tty_name#tty}"
-#lets you exit, but restarts on any failure
+# Lets you exit, but restarts on any failure
 Restart=on-failure
 SuccessExitStatus=
+# Restarts Every 10 Minutes to simulate a cacheless refresh
 RuntimeMaxSec=600
 User=cage
 # Log this user with utmp, letting it show up with commands 'w' and
