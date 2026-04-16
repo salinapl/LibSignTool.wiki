@@ -162,7 +162,7 @@ PAMName=cage
 
 [Install]
 WantedBy=graphical.target
-Alias=display-manager.service
+#Alias=display-manager.service #comment out on debian 13 to prevent errors
 DefaultInstance=tty7
 ```
 Save and exit the file (ctrl+o, ctrl+x)
