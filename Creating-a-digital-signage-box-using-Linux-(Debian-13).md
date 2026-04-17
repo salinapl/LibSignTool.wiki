@@ -34,7 +34,7 @@ Near the end of the install it will ask what desktop utilities to install, selec
 After install is finished and the system reboots, run the following commands:
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install cage chromium network-manager xwayland gtk-3-examples -y
+sudo apt install cage chromium network-manager xwayland seatd gtk-3-examples -y
 systemctl reboot
 ```
 
@@ -72,6 +72,9 @@ For some reason with a hidden SSID in NetworkManager you may need to run this co
 It is assumed your digital signage system will boot directly to the signage, so to do this we need to create a user that will autologin at boot and launch into the Cage window manager. First lets create the user, this borrows from instructions found on the [Cage Github wiki](https://github.com/cage-kiosk/cage/wiki/Starting-Cage-on-boot-with-systemd), please see that page for further information and troubleshooting.
 
 Create the user: `sudo useradd cage -m`
+
+Add the user to the video and render groups
+`sudo usermod -aG video,render cage`
 
 Now add the user to PAM so it can auto-login
 
