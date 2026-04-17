@@ -191,6 +191,15 @@ Save & exit (Ctrl+O to save, Ctrl+X to exit), Reboot the machine to put the cron
 # Optional Steps
 Here are some optional steps you can take depending on your hardware
 
+# Troubleshooting Cage
+If cage or chromium is crashing, you can add these lines under the `[Service]` section of the .service file we made to output any error logs to a file for troubleshooting.
+```
+StandardOutput=file:/var/log/cage.log
+StandardError=file:/var/log/cage_err.log
+```
+afterward, save and repeat the steps that caused the errors, then review the logs. If the error occurs above cage, or the service fails to execute, there won't be a log and you'll have to look into the system journal or another log.
+
+
 ## Turn off TV with Raspberry Pi
 Raspberry Pi includes a CEC control module, as a result they can control CEC compatible devices in fun and interesting ways, such as turning the TV it's connected to off automatically when it shuts down. You can also configure the TV to turn on all CEC connected devices when it turns on to boot the Pi using the TV the next day! To do this just add something similar to the following to the cron:
 
