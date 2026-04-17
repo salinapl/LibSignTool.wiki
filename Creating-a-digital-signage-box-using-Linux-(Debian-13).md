@@ -137,7 +137,7 @@ After=getty@%i.service
 [Service]
 Type=simple
 EnvironmentFile=/etc/sysconfig/kioskurl
-ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --ozone-platform=wayland --enable-features=UseOzonePlatform --disable-infobars --guest --kiosk $KIOSK_URL
+ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --disable-infobars --guest --kiosk $KIOSK_URL
 ExecStartPost=+sh -c "tty_name='%i'; exec chvt $${tty_name#tty}"
 # Lets you exit, but restarts on any failure
 Restart=on-failure
