@@ -191,7 +191,7 @@ Save & exit (Ctrl+O to save, Ctrl+X to exit), Reboot the machine to put the cron
 # Optional Steps
 Here are some optional steps you can take depending on your hardware
 
-# Troubleshooting Cage
+## Troubleshooting Cage
 If cage or chromium is crashing, you can add these lines under the `[Service]` section of the .service file we made to output any error logs to a file for troubleshooting.
 ```
 StandardOutput=file:/var/log/cage.log
