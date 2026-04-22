@@ -202,6 +202,72 @@ StandardError=file:/var/log/cage_err.log
 ```
 afterward, save and repeat the steps that caused the errors, then review the logs. If the error occurs above cage, or the service fails to execute, there won't be a log and you'll have to look into the system journal or another log.
 
+##Using Firefox Instead
+I’ve been experimenting with using firefox, which had lots of issues on Gallium, but seems better on Debian, but not defaulting to it for now.
+First, install Firefox (only ESR is available on Debian)
+```
+sudo apt update && sudo apt install firefox-esr -y
+```
+Now modify cage@tty7.service like so:
+```
+[Service]
+Type=simple
+EnvironmentFile=/etc/sysconfig/kioskurl
+ExecStart=/usr/bin/cage /usr/bin/firefox-esr -- --private-window --kiosk $KIOSK_URL
+```
+You will also need to update the cron to stop firefox instead of chromium too.
+```
+30 21	* * 1-4 root	pkill -o firefox-esr & rtcwake -m off -s 36000
+00 19	* * 5-7 root	pkill -o firefox-esr & rtcwake -m off -s 45000
+```
+
+##Buffer/Loading Page
+Some of the chromeboxes are slow to connect to wifi, and if they aren’t connected by the time firefox loads, you might just get an error. To prevent this, we can add a local loading page and send the sign over once they are connected. ([credit to this topic](https://superuser.com/questions/1870479/auto-refresh-firefox-kiosk-if-unable-to-connect))
+Create the local HTML/CSS
+```
+sudo mkdir /usr/share/doc/landing && sudo nano /usr/share/doc/landing/index.html
+```
+Paste in the following:
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connecting...</title>
+    <script>
+        function checkServerStatus() {
+            const server = "https://yourdigitalsignage.example";
+            const slideshow ="/slideshows"
+            const img = new Image();
+            img.onload = () => {
+                // Redirect when the server is online
+                window.location.href = server + slideshow;
+            };
+            img.onerror = () => {
+                // Not online yet.  Try again in 3s
+                setTimeout(checkServerStatus, 3000);
+            };
+            // Load arbitrary small file (with timestamp to prevent caching)
+            img.src = server + "/favicon.ico?_=" + new Date().getTime();
+        }
+
+        // Start checking server status when the page loads
+        window.onload = checkServerStatus;
+    </script>
+</head>
+<body>
+  <h1>Connecting</h1>
+  Please wait while we try to connect.
+</body>
+</html>
+```
+replacing the "server" variable in the javascript and modifying the "slideshow" variable as needed to point to the correct digital signage page.
+
+Please Note, the destination URL will no longer be set by the same variable, and is instead set by “slideshow” in this document, so you need modify cage@tty7.service like so:
+```
+[Service]
+Type=simple
+ExecStart=/usr/bin/cage /usr/bin/firefox-esr -- --private-window --guest --kiosk file:///usr/share/doc/landing/index.html
+```
 
 ## Turn off TV with Raspberry Pi
 Raspberry Pi includes a CEC control module, as a result they can control CEC compatible devices in fun and interesting ways, such as turning the TV it's connected to off automatically when it shuts down. You can also configure the TV to turn on all CEC connected devices when it turns on to boot the Pi using the TV the next day! To do this just add something similar to the following to the cron:
