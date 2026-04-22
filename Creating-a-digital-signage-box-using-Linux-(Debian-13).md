@@ -202,7 +202,7 @@ StandardError=file:/var/log/cage_err.log
 ```
 afterward, save and repeat the steps that caused the errors, then review the logs. If the error occurs above cage, or the service fails to execute, there won't be a log and you'll have to look into the system journal or another log.
 
-##Using Firefox Instead
+## Using Firefox Instead
 I’ve been experimenting with using firefox, which had lots of issues on Gallium, but seems better on Debian, but not defaulting to it for now.
 First, install Firefox (only ESR is available on Debian)
 ```
@@ -221,7 +221,7 @@ You will also need to update the cron to stop firefox instead of chromium too.
 00 19	* * 5-7 root	pkill -o firefox-esr & rtcwake -m off -s 45000
 ```
 
-##Buffer/Loading Page
+## Buffer/Loading Page
 Some of the chromeboxes are slow to connect to wifi, and if they aren’t connected by the time firefox loads, you might just get an error. To prevent this, we can add a local loading page and send the sign over once they are connected. ([credit to this topic](https://superuser.com/questions/1870479/auto-refresh-firefox-kiosk-if-unable-to-connect))
 Create the local HTML/CSS
 ```
