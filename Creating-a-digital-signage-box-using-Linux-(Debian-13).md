@@ -141,15 +141,15 @@ After=getty@%i.service
 Type=simple
 EnvironmentFile=/etc/sysconfig/kioskurl
 # ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --disable-infobars --guest --kiosk $KIOSK_URL
-ExecStart=/usr/bin/cage /usr/bin/firefox -- --private-window --kiosk file:///usr/share/doc/landing/index.html
+ExecStart=/usr/bin/cage /usr/bin/firefox-esr -- --private-window --kiosk file:///usr/share/doc/landing/index.html
 ExecStartPost=+sh -c "tty_name='%i'; exec chvt $${tty_name#tty}"
 # Lets you exit, but restarts on any failure
 Restart=on-failure
 SuccessExitStatus=
 # Restarts Every 10 Minutes to simulate a cacheless refresh
 RuntimeMaxSec=600
-ExecStop=/usr/bin/pkill -TERM firefox
-ExecStopPost=/usr/bin/pkill -KILL firefox
+ExecStop=/usr/bin/pkill -TERM firefox-esr
+ExecStopPost=/usr/bin/pkill -KILL firefox-esr
 User=cage
 KillUserProcesses=yes
 # Log this user with utmp, letting it show up with commands 'w' and
