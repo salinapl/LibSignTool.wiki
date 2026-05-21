@@ -140,14 +140,18 @@ After=getty@%i.service
 [Service]
 Type=simple
 EnvironmentFile=/etc/sysconfig/kioskurl
-ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --disable-infobars --guest --kiosk $KIOSK_URL
+# ExecStart=/usr/bin/cage /usr/bin/chromium -- --noerrdialogs --disable-infobars --guest --kiosk $KIOSK_URL
+ExecStart=/usr/bin/cage /usr/bin/firefox -- --private-window --kiosk file:///usr/share/doc/landing/index.html
 ExecStartPost=+sh -c "tty_name='%i'; exec chvt $${tty_name#tty}"
 # Lets you exit, but restarts on any failure
 Restart=on-failure
 SuccessExitStatus=
 # Restarts Every 10 Minutes to simulate a cacheless refresh
 RuntimeMaxSec=600
+ExecStop=/usr/bin/pkill -TERM firefox
+ExecStopPost=/usr/bin/pkill -KILL firefox
 User=cage
+KillUserProcesses=yes
 # Log this user with utmp, letting it show up with commands 'w' and
 # 'who'. This is needed since we replace (a)getty.
 UtmpIdentifier=%I
@@ -165,7 +169,7 @@ PAMName=cage
 
 [Install]
 WantedBy=graphical.target
-#Alias=display-manager.service #comment out on debian 13 to prevent errors
+# Alias=display-manager.service #comment out on debian 13 to prevent errors
 DefaultInstance=tty7
 ```
 Save and exit the file (ctrl+o, ctrl+x)
@@ -201,6 +205,12 @@ StandardOutput=file:/var/log/cage.log
 StandardError=file:/var/log/cage_err.log
 ```
 afterward, save and repeat the steps that caused the errors, then review the logs. If the error occurs above cage, or the service fails to execute, there won't be a log and you'll have to look into the system journal or another log.
+
+A useful tip is getting a rolling log of errors:
+```
+
+```
+and for doing this with systemd errors: `journalctl -f`
 
 ## Using Firefox Instead
 I’ve been experimenting with using firefox, which had lots of issues on Gallium, but seems better on Debian, but not defaulting to it for now.
