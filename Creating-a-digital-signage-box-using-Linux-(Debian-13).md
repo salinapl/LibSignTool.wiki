@@ -208,7 +208,7 @@ afterward, save and repeat the steps that caused the errors, then review the log
 
 A useful tip is getting a rolling log of errors:
 ```
-
+less +F /var/log/cage.log
 ```
 and for doing this with systemd errors: `journalctl -f`
 
